@@ -427,7 +427,6 @@ const COMPLAINTS = ['No complaints','Abd pain','Surgical site pain','Nausea','Vo
 const EVENTS = ['Blood transfusion','Vomiting','Fever','Hypotension','Desaturation'];
 const INTAKE_KINDS = ['IVF','Oral diet','Clear fluids','Soft diet','NPO','NGT feeds','TPN','Other'];
 const OUT_ROUTES = ['Foley','Urinal','Spontaneous','Diaper'];
-const DRAIN_COLORS = ['Serous','Serosanguineous','Bloody','Sanguineous','Bilious','Purulent','Chylous','Feculent'];
 const FLAG_RULES = [
   [/\b(t[12]\s?dm|dm|diabet\w*)\b/i,'DM'], [/\b(htn|hypertensi\w*)\b/i,'HTN'],
   [/\b(cad|ihd|coronary|stemi|nstemi|cabg|pci)\b/i,'CAD'], [/\b(chf|hfref|hfpef|heart failure)\b/i,'HF'],
@@ -1036,7 +1035,7 @@ function secIO(d,pv){
     return `<div class="row">
       <input class="w-xs" data-b="d.drains.${i}.label" value="${esc(x.label)}" placeholder="Label" style="font-weight:600">
       <input class="w-s" inputmode="decimal" data-b="d.drains.${i}.ml" value="${esc(x.ml)}" placeholder="${esc(pm)}">
-      <select data-b="d.drains.${i}.color">${options(DRAIN_COLORS,x.color,'Content')}</select>
+      <input data-b="d.drains.${i}.color" value="${esc(x.color)}" placeholder="Content" style="flex:1;min-width:0;width:auto">
       <button class="x" data-act="del" data-l="d.drains" data-i="${i}">${I.x}</button></div>`; }).join('');
   const o=d.output, labels=[...new Set(trendDays().flatMap(x=>x.d.drains.map(y=>y.label).filter(Boolean)))];
   return card('io','Intake & output',trendBtn('io'),`
