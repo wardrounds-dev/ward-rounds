@@ -50,8 +50,8 @@ svg{display:block}
 .pt.dragging{transition:none}
 .pt:active{background:var(--soft)}
 .pt-acts{position:absolute;top:0;right:0;bottom:0;display:flex}
-.pt-acts button{width:76px;color:#fff;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
-.pt-acts .a-col{background:#2563eb} .pt-acts .a-arch{background:#6b7280} .pt-acts .a-del{background:#dc2626}
+.pt-acts button{width:70px;color:#fff;font-weight:600;font-size:14px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px}
+.pt-acts .a-st{background:#d97706} .pt-acts .a-col{background:#2563eb} .pt-acts .a-arch{background:#6b7280} .pt-acts .a-del{background:#dc2626}
 .swatches{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:6px 0 4px}
 .sw{height:54px;border-radius:14px;border:2px solid transparent;font-size:13px;font-weight:600;color:var(--mute)}
 .sw.on{border-color:var(--ink)}
@@ -61,6 +61,13 @@ svg{display:block}
 .pt-dx{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .pt-meta{color:var(--mute);font-size:13px}
 .pt-side{display:flex;align-items:center;gap:6px}
+.st-tag{font-size:11px;font-weight:700;line-height:1;padding:4px 6px;border-radius:6px;border:1px solid;white-space:nowrap;background:#fff}
+.st-ot{color:#b45309;border-color:#f3c48b;background:#fff7ed}
+.st-po{color:#15803d;border-color:#a7dcb8;background:#f0fbf3}
+.st-oc{color:#4338ca;border-color:#c3c8f5;background:#f3f4ff}
+.st-opts{display:grid;gap:8px;margin:6px 0 4px}
+.st-opts button{padding:13px 14px;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600;text-align:left;display:flex;align-items:center;justify-content:space-between}
+.st-opts button.on{outline:2px solid var(--ink)}
 .cnt{font-size:12px;background:var(--soft);border-radius:999px;padding:1px 7px;color:var(--mute)}
 .empty{color:var(--mute);text-align:center;padding:40px 20px}
 .empty.big{padding-top:30vh}
@@ -755,6 +762,17 @@ function colorMenu(id){
     P.data.color=b.dataset.c; ov.remove(); closeRow(true); renderList(); lsSet('pts',S.patients);
     if(S.pid===id) dirty('p'); else api('savePatient',id,P.data).catch(err=>toast(errMsg(err))); });
 }
+const STATUS={'For OT':'st-ot','Post op':'st-po','OC':'st-oc'};
+function statusMenu(id){
+  const P=S.patients.find(p=>p.id===id); if(!P) return;
+  const ov=modal(`<h2>Status · ${esc(ptName(P))}</h2>
+    <div class="st-opts">${Object.entries(STATUS).map(([k,c])=>`<button class="${P.data.status===k?'on':''}" data-st="${k}">${k}<span class="st-tag ${c}">${k}</span></button>`).join('')}
+      <button class="${P.data.status?'':'on'}" data-st="">Nothing</button></div>
+    <div class="acts"><button class="btn" data-x>Cancel</button></div>`);
+  ov.addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(!b) return;
+    P.data.status=b.dataset.st; ov.remove(); closeRow(true); renderList(); lsSet('pts',S.patients);
+    if(S.pid===id) dirty('p'); else api('savePatient',id,P.data).catch(err=>toast(errMsg(err))); });
+}
 const COL_ORDER=['red','orange','yellow','green','blue','purple','pink','grey'];
 function listSort(){
   const single=p=>/^\D*\d\D*$/.test(String(p.data.room||'').trim());   // e.g. "6" or "R6"
@@ -776,6 +794,7 @@ function renderList(){
   $('#tabA').textContent='Active ('+S.patients.filter(p=>p.active).length+')';
   $('#list').innerHTML = pts.length ? pts.map(p=>`
     <div class="pt-wrap"><div class="pt-acts">
+      <button class="a-st" data-act="ptStatus" data-id="${p.id}">Status</button>
       <button class="a-col" data-act="ptColor" data-id="${p.id}">Colour</button>
       ${p.active?`<button class="a-arch" data-act="ptArch" data-id="${p.id}">Discharge</button>`:`<button class="a-arch" data-act="ptReadmit" data-id="${p.id}">Re-admit</button>`}
       <button class="a-del" data-act="ptDel" data-id="${p.id}">Delete</button></div>
@@ -785,8 +804,8 @@ function renderList(){
         <div class="pt-dx">${esc(p.data.name||p.data.diagnosis||'New patient')}${p.data.age?`<span style="color:var(--mute);font-weight:500"> · ${esc(p.data.age)}</span>`:''}</div>
         <div class="pt-meta">${p.data.name&&p.data.diagnosis?esc(p.data.diagnosis):'&nbsp;'}</div>
       </div>
-      <div class="pt-side">${p.openPlan?`<span class="cnt" title="Open plan items">${p.openPlan}</span>`:''}</div>
-    </button></div>`).join('') + '<div class="swipe-hint">Swipe a patient left to colour, discharge or delete</div>'
+      <div class="pt-side">${STATUS[p.data.status]?`<span class="st-tag ${STATUS[p.data.status]}">${esc(p.data.status)}</span>`:''}${p.openPlan?`<span class="cnt" title="Open plan items">${p.openPlan}</span>`:''}</div>
+    </button></div>`).join('') + '<div class="swipe-hint">Swipe a patient left for status, colour, discharge or delete</div>'
     : `<div class="empty">${S.tab?'No discharged patients.':(q?'No match.':'No patients yet.<br>Tap + to add your first patient.')}</div>`;
 }
 
@@ -1621,6 +1640,7 @@ document.addEventListener('click',async e=>{
     case 'ptArch': return setActivePt(b.dataset.id,false);
     case 'ptReadmit': return setActivePt(b.dataset.id,true);
     case 'ptDel': return deletePt(b.dataset.id);
+    case 'ptStatus': return statusMenu(b.dataset.id);
     case 'ptColor': return colorMenu(b.dataset.id);
   }
 });
