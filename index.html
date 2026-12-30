@@ -63,9 +63,6 @@ svg{display:block}
 .pt-meta{color:var(--mute);font-size:13px}
 .pt-side{display:flex;align-items:center;gap:6px}
 .st-tag{font-size:11px;font-weight:700;line-height:1;padding:4px 6px;border-radius:6px;border:1px solid;white-space:nowrap;background:#fff}
-.st-ot{color:#b45309;border-color:#f3c48b;background:#fff7ed}
-.st-po{color:#15803d;border-color:#a7dcb8;background:#f0fbf3}
-.st-oc{color:#4338ca;border-color:#c3c8f5;background:#f3f4ff}
 .st-opts{display:grid;gap:8px;margin:6px 0 4px}
 .st-opts button{padding:13px 14px;border-radius:12px;background:var(--soft);font-size:15px;font-weight:600;text-align:left;display:flex;align-items:center;justify-content:space-between}
 .st-opts button.on{outline:2px solid var(--ink)}
@@ -94,9 +91,7 @@ svg{display:block}
 .jump button.on{background:var(--head);color:#fff;border-color:var(--head)}
 .card.mini{cursor:pointer}
 .card.mini .card-h{padding:10px 14px 10px 16px}
-.card.mini .card-h{background:var(--card);border-bottom:0}
-.card.mini h3{color:var(--faint)}
-.card.mini h3::before{background:var(--line)}
+.card.mini .card-h{background:#5f74a8}
 .mini-add{color:var(--faint);display:grid;place-items:center;width:30px;height:30px}
 .card>summary .tools{display:flex;align-items:center;gap:4px}
 details.card:not([open])>summary .tools{display:none}
@@ -155,21 +150,25 @@ details.card>summary .chip{flex:none}
 
 /* cards */
 .card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);margin:10px 0;overflow:hidden}
-.card-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;min-height:48px;background:#eef2fa;border-bottom:1px solid #dfe5f1}
+.card-h{display:flex;align-items:center;gap:8px;padding:8px 10px 8px 14px;min-height:50px;background:var(--head)}
 .card-b{padding-top:10px !important}
-.card-h h3,details.card>summary h3{margin:0;font-size:14.5px;text-transform:uppercase;letter-spacing:.06em;color:var(--head);font-weight:800;flex:1;display:flex;align-items:center;gap:9px}
-.card-h h3::before,details.card>summary h3::before{content:'';width:4px;height:17px;border-radius:2px;background:var(--head);flex:none}
+.card-h h3,details.card>summary h3{margin:0;font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:#fff;font-weight:800;flex:1;display:flex;align-items:center;gap:9px}
+.card-h h3::before,details.card>summary h3::before{content:'';width:4px;height:17px;border-radius:2px;background:#93b4f5;flex:none}
+.card-h .icon-btn,details.card>summary .icon-btn,.card-h .link,details.card>summary .link{color:#dbe5ff}
+.card-h .icon-btn.on{background:rgba(255,255,255,.18);color:#fff}
+.card-h .chip,details.card>summary .chip{border-color:rgba(255,255,255,.35);color:#e6edff;background:transparent}
+.card-h .chip.on,details.card>summary .chip.on{background:#fff;border-color:#fff;color:var(--head)}
+.card-h .progress{color:#c7d4f5}
 .card-h .tools{display:flex;align-items:center;gap:4px}
 .card-b{padding:6px 16px 14px}
 .sub{font-size:12.5px;color:var(--ink);font-weight:750;text-transform:uppercase;letter-spacing:.05em;margin:4px 0 2px;padding-bottom:7px;border-bottom:1px solid var(--line)}
 .sub+.row{border-top:0}
-.part+.part{margin-top:26px}
-details.card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 14px;min-height:48px;background:#eef2fa}
+details.card>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:8px;padding:13px 14px;min-height:50px;background:var(--head)}
 details.card[open]>summary{border-bottom:1px solid #dfe5f1}
 details.card>summary::-webkit-details-marker{display:none}
-details.card>summary .chev{transition:transform .2s;color:var(--mute)}
+details.card>summary .chev{transition:transform .2s;color:#c7d4f5}
 details.card[open]>summary .chev{transform:rotate(90deg)}
-.peek{font-size:13px;color:var(--faint);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
+.peek{font-size:13px;color:#b9c7ea;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:50%}
 details[open] .peek{display:none}
 
 .fld{border-top:1px solid var(--line);padding:8px 0}
@@ -326,7 +325,6 @@ details.sub-t>.in{padding-bottom:8px}
 .sm-age{font-size:16px;font-weight:600;color:var(--mute)}
 .sm-dx{font-size:17.5px;font-weight:700;margin-top:2px}
 .sm-meta{font-size:14px;color:var(--mute);margin-top:2px}
-.sm-flags{display:flex;flex-wrap:wrap;gap:4px;margin-top:8px}
 .sm-sec{padding:12px 0;border-bottom:1px solid #cfd6e2}
 .sm-sec:last-child{border-bottom:0}
 .sm-h{font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--head);margin-bottom:5px}
@@ -388,7 +386,7 @@ details.sub-t>.in{padding-bottom:8px}
 .phadd{display:flex;gap:8px;align-items:center;margin-top:10px}
 .phadd .f{margin:0;flex:1}
 .iop{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-bottom:10px}
-.iop-h{font-size:12.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:var(--ink);margin-bottom:6px}
+.iop-h{font-size:15px;font-weight:750;color:var(--ink);margin-bottom:6px}
 .iop .row{border-top:0;padding:4px 0}
 .iop-f{display:flex;align-items:center;gap:8px;padding-top:6px;flex-wrap:wrap}
 .unit{color:var(--faint);font-size:13px}
@@ -402,6 +400,30 @@ details.sub-t>.in{padding-bottom:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .loading{display:grid;place-items:center;padding:30vh 0;color:var(--mute)}
 
+.ward-pill{align-self:flex-start;width:auto;margin-top:6px;font-size:13px;font-weight:600;color:var(--acc);background:var(--acc-soft);border:0;border-radius:999px;padding:4px 10px;max-width:100%;-webkit-appearance:none;appearance:none}
+.set-list{display:grid;gap:8px;margin:4px 0}
+.set-list button{display:flex;align-items:center;gap:12px;padding:12px 12px;border-radius:12px;background:var(--soft);text-align:left;color:var(--acc)}
+.set-list span{flex:1;display:flex;flex-direction:column;color:var(--ink)}
+.set-list b{font-size:15px} .set-list small{font-size:12.5px;color:var(--mute);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:230px}
+.set-list svg:last-child{color:var(--faint)}
+.set-hint{font-size:13px;color:var(--mute);margin:-4px 0 12px;line-height:1.4}
+.le-row{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;padding:8px 0;border-bottom:1px solid var(--line)}
+.le-row>.f{flex:1;min-width:0;margin:0}
+.le-mv{display:flex;gap:2px}
+.le-cols{display:flex;gap:7px;width:100%;order:3;padding-left:2px}
+.le-c{width:22px;height:22px;border-radius:50%;opacity:.35}
+.le-c.on{opacity:1;box-shadow:0 0 0 2px var(--card),0 0 0 4px currentColor}
+.le-add{display:flex;gap:8px;margin-top:12px}
+.le-add .f{flex:1;margin:0}
+.le-pre{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:10px}
+.ptnav{position:fixed;z-index:30;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));display:flex;align-items:center;background:rgba(255,255,255,.96);border:1px solid var(--line);border-radius:999px;box-shadow:0 6px 20px rgba(15,23,42,.14);padding:3px;transition:opacity .15s}
+.ptnav span{width:1px;height:20px;background:var(--line)}
+.ptnav button{height:38px;min-width:40px;display:inline-flex;align-items:center;justify-content:center;gap:2px;border-radius:999px;color:var(--acc);font-weight:700;font-size:14px;padding:0 8px}
+.ptnav button.nx{padding:0 6px 0 12px}
+.ptnav button:disabled{color:var(--faint)}
+body.typing .ptnav,.ov~* .ptnav{opacity:0;pointer-events:none}
+.ward-h{display:flex;align-items:center;gap:8px;padding:16px 16px 6px;font-size:13px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--head);border-bottom:2px solid #c9d5ee}
+.ward-h span{font-size:12px;font-weight:700;color:var(--mute);background:var(--soft);border-radius:999px;padding:2px 8px;letter-spacing:0}
 .ddbar{display:flex;gap:8px;margin-top:10px}
 .dd{position:relative;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--mute)}
 .dd b{color:var(--ink);font-weight:600} .dd i{font-style:normal;font-size:10px;color:var(--faint)}
@@ -436,7 +458,7 @@ body.offline .offline-pill{display:inline-block}
       <div class="lp-title">
         <div style="display:flex;align-items:center;gap:6px"><h1>Ward Rounds</h1><span class="offline-pill">Offline</span><button class="icon-btn bk-btn" data-act="backup" title="Backup & restore" id="bkBtn"></button></div>
         <div class="lp-acts">
-          <button class="icon-btn" data-act="ranges" title="Normal lab ranges" id="rangesBtn" style="color:var(--acc)"></button>
+          <button class="icon-btn" data-act="settings" title="Settings" id="setBtn" style="color:var(--acc)"></button>
           <button class="icon-btn" data-act="plans" title="Plans for all patients" id="plansBtn" style="color:var(--acc)"></button>
           <button class="icon-btn" data-act="wardSum" title="Summary of all patients" id="wardBtn" style="color:var(--acc)"></button>
           <button class="fab" data-act="newPt" title="Add patient" id="addBtn"></button>
@@ -448,7 +470,7 @@ body.offline .offline-pill{display:inline-block}
       <div class="tabs"><button class="on" data-act="tab" data-v="0" id="tabA">Active</button><button data-act="tab" data-v="1" id="tabD">Discharged</button></div>
       <div class="ddbar">
         <label class="dd"><span>Sort</span><b id="sortLbl">Room</b><i>▾</i><select id="sortSel"><option value="room">Room</option><option value="colour">Colour</option><option value="status">Status</option></select></label>
-        <label class="dd" id="filtDD"><span>Filter</span><b id="filtLbl">All</b><i>▾</i><select id="filtSel"><option value="">All</option><option value="For OT">For OT</option><option value="Post op">Post op</option><option value="OC">OC</option></select></label>
+        <label class="dd" id="filtDD"><span>Filter</span><b id="filtLbl">All</b><i>▾</i><select id="filtSel"></select></label>
       </div>
     </div>
     <div id="list"><div class="loading"><div class="spin"></div></div></div>
@@ -506,6 +528,7 @@ const I = {
   img:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.8"/><path d="m21 16-5-5-9 9"/></svg>',
   trend:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M15 8h5v5"/></svg>',
   list:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M8 6h13M8 12h13M8 18h13M3 6h.01M3 12h.01M3 18h.01"/></svg>',
+  back:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg>',
   fwd:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="m9 18 6-6-6-6"/></svg>',
   clip:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="8" y="2.5" width="8" height="4" rx="1"/><path d="M16 4.5h2a2 2 0 0 1 2 2V20a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6.5a2 2 0 0 1 2-2h2"/><path d="M8.5 12h7M8.5 16h5"/></svg>',
   undo:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 14 4 9l5-5"/><path d="M4 9h11a5 5 0 0 1 0 10h-3"/></svg>',
@@ -513,6 +536,7 @@ const I = {
   grip:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M5 8h14M5 12h14M5 16h14"/></svg>',
   pencil:'<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20h4L19 9l-4-4L4 16v4z"/><path d="m13.5 6.5 4 4"/></svg>',
   checks:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m3 6 2 2 4-4"/><path d="m3 13 2 2 4-4"/><path d="M13 6h8M13 13h8M13 20h8"/><path d="M4 20h1"/></svg>',
+  gear:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.8l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.8-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1.1-1.5 1.7 1.7 0 0 0-1.8.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.8 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.5-1.1 1.7 1.7 0 0 0-.3-1.8l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.8.3H9a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5 1.7 1.7 0 0 0 1.8-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.8V9a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>',
   flask:'<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4.5 18.5A2 2 0 0 0 6.2 21.5h11.6a2 2 0 0 0 1.7-3L14 9V3"/><path d="M7.5 15h9"/></svg>',
   save:'<svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 10l5 5 5-5"/><path d="M12 15V3"/><path d="M5 21h14"/></svg>',
   bolt:'<svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 4 14h7l-1 8 9-12h-7l1-8z"/></svg>',
@@ -569,7 +593,7 @@ const openCount=d=>((d&&d.plan)||[]).filter(x=>x&&x.text&&!x.done).length;
 const LOCAL={
   async getInitialData(){
     const pr=Object.fromEntries((await dAll('prefs')).map(x=>[x.k,x.v]));
-    return {patients:await dAll('patients'), prefs:{phrases:pr.phrases||'', layout:pr.layout||'', ranges:pr.ranges||''}};
+    return {patients:await dAll('patients'), prefs:{phrases:pr.phrases||'', layout:pr.layout||'', ranges:pr.ranges||'', statuses:pr.statuses||'', wards:pr.wards||''}};
   },
   async setPref(k,v){ await dPut('prefs',{k,v}); return true; },
   async createPatient(data){ const rec={id:newId(),active:true,data:data||{},lastDate:'',openPlan:0}; await dPut('patients',rec); return rec; },
@@ -800,24 +824,63 @@ function colorMenu(id){
     P.data.color=b.dataset.c; ov.remove(); closeRow(true); renderList(); lsSet('pts',S.patients);
     if(S.pid===id) dirty('p'); else api('savePatient',id,P.data).catch(err=>toast(errMsg(err))); });
 }
-const STATUS={'For OT':'st-ot','Post op':'st-po','OC':'st-oc'};
+/* ───────── statuses (editable in Settings; a medicine team can have none) ───────── */
+const ST_COLORS={green:['#f0fbf3','#15803d','#a7dcb8'],orange:['#fff7ed','#b45309','#f3c48b'],red:['#fef2f2','#b91c1c','#f3b4b4'],
+  blue:['#eff6ff','#1d4ed8','#bcd0f5'],purple:['#f5f0ff','#6d28d9','#d4c2f5'],grey:['#f4f5f7','#4b5563','#d5d9e0']};
+const DEFAULT_STATUSES=[{name:'For OT',color:'green'},{name:'Post op',color:'orange'},{name:'OC',color:'red'}];
+const statusOf=name=>(S.statuses||[]).find(x=>x.name===name);
+function stTag(name){ const st=statusOf(name); if(!st) return ''; const c=ST_COLORS[st.color]||ST_COLORS.grey;
+  return `<span class="st-tag" style="background:${c[0]};color:${c[1]};border-color:${c[2]}">${esc(st.name)}</span>`; }
 function statusMenu(id){
   const P=S.patients.find(p=>p.id===id); if(!P) return;
   const ov=modal(`<h2>Status · ${esc(ptName(P))}</h2>
-    <div class="st-opts">${Object.entries(STATUS).map(([k,c])=>`<button class="${P.data.status===k?'on':''}" data-st="${k}">${k}<span class="st-tag ${c}">${k}</span></button>`).join('')}
+    <div class="st-opts">${S.statuses.map(x=>`<button class="${P.data.status===x.name?'on':''}" data-st="${esc(x.name)}">${esc(x.name)}${stTag(x.name)}</button>`).join('')}
       <button class="${P.data.status?'':'on'}" data-st="">Nothing</button></div>
     <div class="acts"><button class="btn" data-x>Cancel</button></div>`);
   ov.addEventListener('click',e=>{ const b=e.target.closest('[data-st]'); if(!b) return;
     P.data.status=b.dataset.st; ov.remove(); closeRow(true); renderList(); lsSet('pts',S.patients);
     if(S.pid===id) dirty('p'); else api('savePatient',id,P.data).catch(err=>toast(errMsg(err))); });
 }
+/* filter value: "s:<status>" or "w:<ward>" (older saved filters were a bare status name) */
+function passFilter(p,f){
+  if(!f) return true;
+  if(f.startsWith('w:')) return (p.data.ward||'')===f.slice(2);
+  return p.data.status===(f.startsWith('s:')?f.slice(2):f);
+}
+const filterLabel=f=>!f?'All':f.replace(/^[sw]:/,'');
+function renderListControls(f){
+  const sel=$('#filtSel'), wards=allWards();
+  sel.innerHTML='<option value="">All</option>'
+    + (S.statuses.length?`<optgroup label="Status">${S.statuses.map(x=>`<option value="s:${esc(x.name)}">${esc(x.name)}</option>`).join('')}</optgroup>`:'')
+    + (wards.length?`<optgroup label="Ward">${wards.map(w=>`<option value="w:${esc(w)}">${esc(w)}</option>`).join('')}</optgroup>`:'');
+  if(f && !f.startsWith('w:') && !f.startsWith('s:')) f='s:'+f;
+  sel.value=f; if(sel.value!==f){ sel.value=''; }
+  $('#filtLbl').textContent=filterLabel(sel.value); $('#filtDD').classList.toggle('on',!!sel.value);
+  $('#filtDD').style.display=S.tab||(!S.statuses.length&&!wards.length)?'none':'';
+  const so=$('#sortSel'); so.querySelector('[value="status"]').hidden=!S.statuses.length;
+  if(S.sort==='status' && !S.statuses.length) S.sort='room';
+  so.value=S.sort; $('#sortLbl').textContent=so.selectedOptions[0].text;
+}
+
+/* ───────── wards ───────── */
+function allWards(){ const w=[...(S.wards||[])]; S.patients.forEach(p=>{ const x=p.data.ward; if(x && !w.includes(x)) w.push(x); }); return w; }
+function wardOrder(pts){   // keep the chosen sort inside each ward; wards in Settings order, "No ward" last
+  if(!pts.some(p=>p.data.ward)) return pts;
+  const W=allWards(), wi=p=>p.data.ward?W.indexOf(p.data.ward):W.length;
+  return pts.map((p,i)=>[p,i]).sort((a,b)=>(wi(a[0])-wi(b[0]))||(a[1]-b[1])).map(x=>x[0]);
+}
+function wardSelect(cur,attrs){
+  const W=allWards(); if(!W.length && !cur) return '';
+  return `<select ${attrs}><option value="">No ward</option>${W.map(w=>`<option value="${esc(w)}" ${w===cur?'selected':''}>${esc(w)}</option>`).join('')}</select>`;
+}
+
 const COL_ORDER=['red','orange','yellow','green','blue','purple','pink','grey'];
 function listSort(){
   const single=p=>/^\D*\d\D*$/.test(String(p.data.room||'').trim());   // e.g. "6" or "R6"
   const room=(a,b)=>(single(a)-single(b)) || String(a.data.room||'').localeCompare(String(b.data.room||''),undefined,{numeric:true});
   const ci=p=>{ const i=COL_ORDER.indexOf(p.data.color); return i<0?99:i; }, t=todayStr();
   if(S.sort==='colour') return (a,b)=>(ci(a)-ci(b))||room(a,b);
-  const si=p=>{ const i=Object.keys(STATUS).indexOf(p.data.status); return i<0?99:i; };   // For OT, Post op, OC, then none
+  const si=p=>{ const i=S.statuses.findIndex(x=>x.name===p.data.status); return i<0?99:i; };   // in the order of the status list, then none
   if(S.sort==='status') return (a,b)=>(si(a)-si(b))||room(a,b);
   return room;
 }
@@ -827,18 +890,21 @@ function renderList(){
   const q=S.q.toLowerCase();
   const all=S.patients.filter(p=>S.tab? !p.active : p.active);
   const f=S.tab?'':(S.filt||'');
-  const pts=all.filter(p=>!q || [p.data.room,roomLbl(p.data.room),p.data.name,p.data.diagnosis].join(' ').toLowerCase().includes(q))
-    .filter(p=>!f || p.data.status===f)
-    .sort(listSort());
+  const pts=wardOrder(all.filter(p=>!q || [p.data.room,roomLbl(p.data.room),p.data.name,p.data.diagnosis,p.data.ward].join(' ').toLowerCase().includes(q))
+    .filter(p=>passFilter(p,f))
+    .sort(listSort()));
   S.listIds=pts.map(p=>p.id);
-  $('#filtSel').value=f; $('#filtLbl').textContent=$('#filtSel').selectedOptions[0].text; $('#filtDD').classList.toggle('on',!!f);
-  $('#filtDD').style.display=S.tab?'none':'';
-  $('#sortSel').value=S.sort; $('#sortLbl').textContent=$('#sortSel').selectedOptions[0].text;
+  renderListControls(f);
   $('#tabA').classList.toggle('on',!S.tab); $('#tabD').classList.toggle('on',!!S.tab);
   $('#tabA').textContent='Active ('+S.patients.filter(p=>p.active).length+')';
-  $('#list').innerHTML = pts.length ? pts.map(p=>`
+  const groups=pts.some(p=>p.data.ward) && !(f||'').startsWith('w:');
+  let lastWard=null;
+  $('#list').innerHTML = pts.length ? pts.map(p=>{
+    const w=p.data.ward||'', head = groups && w!==lastWard ? `<div class="ward-h">${esc(w||'No ward')}<span>${pts.filter(x=>(x.data.ward||'')===w).length}</span></div>` : '';
+    lastWard=w;
+    return head+`
     <div class="pt-wrap"><div class="pt-acts">
-      <button class="a-st" data-act="ptStatus" data-id="${p.id}">Status</button>
+      ${S.statuses.length?`<button class="a-st" data-act="ptStatus" data-id="${p.id}">Status</button>`:''}
       <button class="a-col" data-act="ptColor" data-id="${p.id}">Colour</button>
       ${p.active?`<button class="a-arch" data-act="ptArch" data-id="${p.id}">Discharge</button>`:`<button class="a-arch" data-act="ptReadmit" data-id="${p.id}">Re-admit</button>`}
       <button class="a-del" data-act="ptDel" data-id="${p.id}">Delete</button></div>
@@ -848,10 +914,21 @@ function renderList(){
         <div class="pt-dx">${esc(p.data.name||p.data.diagnosis||'New patient')}${p.data.age?`<span style="color:var(--mute);font-weight:500"> · ${esc(p.data.age)}</span>`:''}</div>
         <div class="pt-meta">${p.data.name&&p.data.diagnosis?esc(p.data.diagnosis):'&nbsp;'}</div>
       </div>
-      <div class="pt-side">${STATUS[p.data.status]?`<span class="st-tag ${STATUS[p.data.status]}">${esc(p.data.status)}</span>`:''}${p.openPlan?`<span class="cnt" title="Open plan items">${p.openPlan}</span>`:''}</div>
-    </button></div>`).join('') + '<div class="swipe-hint">Swipe a patient left for status, colour, discharge or delete</div>'
+      <div class="pt-side">${stTag(p.data.status)}${p.openPlan?`<span class="cnt" title="Open plan items">${p.openPlan}</span>`:''}</div>
+    </button></div>`; }).join('') + `<div class="swipe-hint">Swipe a patient left for ${S.statuses.length?'status, ':''}colour, discharge or delete</div>`
     : `<div class="empty">${S.tab?'No discharged patients.':(q?'No match.':f?'No patients here.':'No patients yet.<br>Tap + to add your first patient.')}</div>`;
 }
+
+/* the patients before and after this one, in the order the list shows */
+function ptNeighbours(){
+  let ids=(S.listIds||[]).filter(id=>S.patients.some(p=>p.id===id));
+  if(!ids.includes(S.pid)){ const P=curPat(); ids=wardOrder(S.patients.filter(p=>p.active===(P?P.active:true)).sort(listSort())).map(p=>p.id); }
+  const i=ids.indexOf(S.pid), get=id=>S.patients.find(p=>p.id===id);
+  return { prev:i>0?get(ids[i-1]):null, next:i>=0&&i<ids.length-1?get(ids[i+1]):null };
+}
+/* hide the next/previous buttons while typing (keyboard up) */
+document.addEventListener('focusin',e=>{ if(e.target.matches&&e.target.matches('input,textarea,select,[contenteditable]')) document.body.classList.add('typing'); });
+document.addEventListener('focusout',()=>setTimeout(()=>{ const a=document.activeElement; if(!(a&&a.matches&&a.matches('input,textarea,select,[contenteditable]'))) document.body.classList.remove('typing'); },50));
 
 /* ───────── open patient / date ───────── */
 async function openPatient(id,opt={}){
@@ -964,7 +1041,9 @@ function renderDetail(){
     pending:()=>secPending(), consults:()=>secConsults(d), meds:()=>secMeds(), plan:()=>secPlan(d),
     images:()=>card('images','Images',imgBtn('d.images'),gallery('d.images',d.images)) };
 
+  const nav=ptNeighbours();
   pane.innerHTML = `
+  <div class="ptnav">${nav.prev?`<button data-act="goPt" data-id="${nav.prev.id}" title="Previous patient">${I.back}</button>`:'<button disabled>'+I.back+'</button>'}<span></span>${nav.next?`<button data-act="goPt" data-id="${nav.next.id}" class="nx" title="Next patient">${esc(roomLbl(nav.next.data.room)||'Next')}${I.fwd}</button>`:'<button disabled class="nx">Last'+I.fwd+'</button>'}</div>
   <div class="topbar" ${PT_COLORS[p.color]?`style="background:${PT_COLORS[p.color][0]}"`:''}><div class="wrap">
     <button class="icon-btn" data-act="back" title="Patients">${I.list}</button>
     <button class="icon-btn" id="undoBtn" style="margin-left:22px" data-act="undo" title="Undo" ${S.undo.length?'':'disabled'}>${I.undo}</button>
@@ -992,6 +1071,7 @@ function renderDetail(){
         <div class="l">
           <textarea class="dx-in" data-b="p.diagnosis" rows="1" placeholder="Diagnosis / procedure">${esc(p.diagnosis)}</textarea>
           ${dayTag?`<div class="hd">${dayTag}</div>`:''}
+          ${wardSelect(p.ward,'class="ward-pill" data-b="p.ward" title="Ward"')}
         </div>
         <div class="flags" id="flags">${flagsHtml(p)}</div>
       </div>
@@ -1641,7 +1721,8 @@ document.addEventListener('click',async e=>{
     case 'backup': return doBackup();
     case 'plans': return openPlans();
     case 'wardSum': return wardSummary();
-    case 'ranges': return rangesMenu();
+    case 'settings': return settingsMenu();
+    case 'goPt': { await flushAll(); window.scrollTo(0,0); return openPatient(b.dataset.id); }
     case 'tab': S.tab=+b.dataset.v; saveView(); return renderList();
     case 'psearch': return patientSearch();
     case 'labPaste': return labPaste();
@@ -1867,6 +1948,81 @@ function rangesMenu(){
   ov.addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.closest('.rg-add')){ e.preventDefault(); add(); } });
 }
 
+/* ───────── settings ───────── */
+function savePref(k){ lsSet(k,S[k]); api('setPref',k,JSON.stringify(S[k])).catch(e=>toast(errMsg(e))); }
+function settingsMenu(){
+  const ov=modal(`<h2>Settings</h2>
+    <div class="set-list">
+      <button data-go="wards">${I.list}<span><b>Wards</b><small>${S.wards.length?esc(S.wards.join(', ')):'None yet'}</small></span>${I.fwd}</button>
+      <button data-go="statuses">${I.checks}<span><b>Patient statuses</b><small>${S.statuses.length?esc(S.statuses.map(x=>x.name).join(', ')):'Off'}</small></span>${I.fwd}</button>
+      <button data-go="ranges">${I.flask}<span><b>Normal lab ranges</b><small>Add or change ranges</small></span>${I.fwd}</button>
+    </div>
+    <div class="acts"><button class="btn" data-x>Done</button></div>`);
+  ov.addEventListener('click',e=>{ const b=e.target.closest('[data-go]'); if(!b) return; ov.remove();
+    ({wards:wardsMenu,statuses:statusesMenu,ranges:rangesMenu})[b.dataset.go](); });
+}
+/* rename / remove carries through to patients that use it */
+function retag(field,from,to){
+  S.patients.forEach(P=>{ if((P.data[field]||'')!==from) return; P.data[field]=to;
+    if(S.pid===P.id) dirty('p'); else api('savePatient',P.id,P.data).catch(()=>{}); });
+  lsSet('pts',S.patients);
+}
+function listEditor({title,hint,items,label,colors,presets,onChange}){
+  const ov=modal(`<h2>${title}</h2><div class="set-hint">${hint}</div><div class="le-list"></div>
+    <div class="le-add"><input class="f" id="leNew" placeholder="${esc(label)}" autocapitalize="words"><button class="btn pri" id="leAdd">Add</button></div>
+    ${presets?`<div class="le-pre">${presets.map((p,i)=>`<button class="link" data-pre="${i}">${esc(p.label)}</button>`).join('')}</div>`:''}
+    <div class="acts"><button class="btn" data-x>Done</button></div>`);
+  const draw=()=>{ $('.le-list',ov).innerHTML = items().length ? items().map((x,i)=>`<div class="le-row" data-i="${i}">
+      <input class="f" value="${esc(x.name)}" data-le="${i}">
+      ${colors?`<div class="le-cols">${Object.keys(ST_COLORS).map(c=>`<button class="le-c ${x.color===c?'on':''}" data-col="${c}" style="background:${ST_COLORS[c][1]}" aria-label="${c}"></button>`).join('')}</div>`:''}
+      <div class="le-mv"><button class="x" data-up="${i}" ${i?'':'disabled'} title="Move up">↑</button><button class="x" data-del="${i}" title="Remove">${I.x}</button></div></div>`).join('')
+    : '<div class="set-hint" style="margin:6px 0 10px">None.</div>'; };
+  const add=()=>{ const v=$('#leNew',ov).value.trim(); if(!v) return; if(items().some(x=>x.name.toLowerCase()===v.toLowerCase())) return toast('Already in the list');
+    onChange('add',{name:v}); $('#leNew',ov).value=''; draw(); };
+  draw();
+  $('#leAdd',ov).onclick=add;
+  ov.addEventListener('keydown',e=>{ if(e.key==='Enter' && e.target.id==='leNew'){ e.preventDefault(); add(); } });
+  ov.addEventListener('change',e=>{ const i=e.target.dataset.le; if(i===undefined) return; const v=e.target.value.trim(), old=items()[+i].name;
+    if(!v || items().some((x,j)=>j!=+i && x.name.toLowerCase()===v.toLowerCase())){ e.target.value=old; return toast(v?'Already in the list':'Name can’t be empty'); }
+    if(v!==old) onChange('rename',{i:+i,old,name:v}); });
+  ov.addEventListener('click',e=>{
+    const t=e.target.closest('button'); if(!t) return; const row=t.closest('.le-row'), i=row?+row.dataset.i:-1;
+    if(t.dataset.col){ onChange('color',{i,color:t.dataset.col}); draw(); }
+    else if(t.dataset.up){ onChange('move',{i}); draw(); }
+    else if(t.dataset.del){ onChange('del',{i,old:items()[i].name}); draw(); }
+    else if(t.dataset.pre!==undefined){ onChange('preset',presets[+t.dataset.pre]); draw(); }
+  });
+}
+function statusesMenu(){
+  listEditor({title:'Patient statuses', label:'New status, e.g. For discharge', colors:true,
+    hint:'Shown as a small tag on the patient list, and used to sort and filter. Remove them all if your team doesn’t use statuses.',
+    items:()=>S.statuses,
+    presets:[{label:'Use surgery set (For OT, Post op, OC)',v:DEFAULT_STATUSES},{label:'Turn statuses off',v:[]}],
+    onChange:(op,a)=>{
+      const L=S.statuses;
+      if(op==='add') L.push({name:a.name,color:Object.keys(ST_COLORS)[L.length%6]});
+      if(op==='rename'){ L[a.i].name=a.name; retag('status',a.old,a.name); }
+      if(op==='color') L[a.i].color=a.color;
+      if(op==='move' && a.i>0) L.splice(a.i-1,0,L.splice(a.i,1)[0]);
+      if(op==='del'){ L.splice(a.i,1); retag('status',a.old,''); }
+      if(op==='preset'){ const keep=new Set(a.v.map(x=>x.name)); S.statuses.filter(x=>!keep.has(x.name)).forEach(x=>retag('status',x.name,'')); S.statuses=a.v.map(x=>({...x})); }
+      savePref('statuses'); renderList();
+    }});
+}
+function wardsMenu(){
+  listEditor({title:'Wards', label:'New ward, e.g. Ward 12', colors:false,
+    hint:'Patients are grouped by ward on the list, and you can filter by ward. Set a patient’s ward when adding them, or under their name.',
+    items:()=>S.wards.map(name=>({name})),
+    onChange:(op,a)=>{
+      const L=S.wards;
+      if(op==='add') L.push(a.name);
+      if(op==='rename'){ L[a.i]=a.name; retag('ward',a.old,a.name); if(S.filt==='w:'+a.old) S.filt='w:'+a.name; }
+      if(op==='move' && a.i>0) L.splice(a.i-1,0,L.splice(a.i,1)[0]);
+      if(op==='del'){ L.splice(a.i,1); retag('ward',a.old,''); if(S.filt==='w:'+a.old) S.filt=''; }
+      savePref('wards'); renderList(); if(S.pid) rerender();
+    }});
+}
+
 /* ───────── new patient ───────── */
 function newPatient(){
   const ov=modal(`<h2>New patient</h2>
@@ -1874,10 +2030,12 @@ function newPatient(){
     <input class="f" id="np-name" placeholder="Name / MRN">
     <input class="f" id="np-age" inputmode="numeric" placeholder="Age">
     <input class="f" id="np-dx" placeholder="Diagnosis / procedure">
+    ${wardSelect(S.filt&&S.filt.startsWith('w:')?S.filt.slice(2):(lsGet('lastWard')||''),'class="f" id="np-ward"')}
     <div class="acts"><button class="btn" data-x>Cancel</button><button class="btn pri" id="np-go">Add patient</button></div>`);
   $('#np-room',ov).focus();
   const go=async()=>{
-    const data={room:$('#np-room',ov).value.trim(),age:$('#np-age',ov).value.trim(),diagnosis:$('#np-dx',ov).value.trim(),name:$('#np-name',ov).value.trim(),admitDate:todayStr(),labKeys:LAB_DEFAULT.slice()};
+    const wEl=$('#np-ward',ov), ward=wEl?wEl.value:''; if(wEl) lsSet('lastWard',ward);
+    const data={ward,room:$('#np-room',ov).value.trim(),age:$('#np-age',ov).value.trim(),diagnosis:$('#np-dx',ov).value.trim(),name:$('#np-name',ov).value.trim(),admitDate:todayStr(),labKeys:LAB_DEFAULT.slice()};
     $('#np-go',ov).innerHTML='<div class="spin"></div>';
     try{ const P=await api('createPatient',data); S.patients.push(P); lsSet('pts',S.patients); S.tab=0; ov.remove(); renderList(); toast('Patient added'); }
     catch(err){ toast(errMsg(err)); $('#np-go',ov).textContent='Add patient'; }
@@ -2108,15 +2266,18 @@ async function wardSummary(){
       const raw=await api('getDays',id), days={}; raw.forEach(x=>days[x.date]=norm(x.data));
       const dates=Object.keys(days).sort(), date=days[t]?t:(dates[dates.length-1]||t);
       S.pid=id; S.days=days; S.date=date; S.cur=days[date]||emptyDay();
-      models.push(summaryModel(date,{hide:sumHidden()}));
+      const m=summaryModel(date,{hide:sumHidden()}); m.ward=curPat().data.ward||''; models.push(m);
     }
   } finally { Object.assign(S,keep); }
-  const f=S.filt&&!S.tab ? S.filt : '';
+  const f=S.filt&&!S.tab ? filterLabel(S.filt) : '';
   const head=`Ward round · ${fmtDate(t)}`;
-  const text=['*'+head+'*'+(f?' ('+f+')':''),...models.map(m=>{ const pl=summaryPlain(m).split('\n'); pl[0]='*'+pl[0]+'*'; return '\n━━━━━━━━━━━━\n'+pl.join('\n'); })].join('\n');
+  const grouped=models.some(m=>m.ward);
+  const wh=(m,i)=>grouped && (i===0 || models[i-1].ward!==m.ward);
+  const text=['*'+head+'*'+(f?' ('+f+')':''),...models.map((m,i)=>{ const pl=summaryPlain(m).split('\n'); pl[0]='*'+pl[0]+'*';
+    return (wh(m,i)?'\n\n▌*'+(m.ward||'No ward').toUpperCase()+'*':'')+'\n━━━━━━━━━━━━\n'+pl.join('\n'); })].join('\n');
   const ov=modal(`<div class="sum-top"><b>Ward summary</b><button class="btn" data-x>Close</button></div>
     <div class="sum-view"><div class="ws-top">${models.length} patient${models.length>1?'s':''}${f?' · '+esc(f):''} · each uses its own summary settings</div>
-      ${models.map(m=>`<div class="ws-pt">${summaryHtml(m)}</div>`).join('')}</div>
+      ${models.map((m,i)=>`${wh(m,i)?`<div class="ward-h" style="padding:14px 0 6px">${esc(m.ward||'No ward')}</div>`:''}<div class="ws-pt">${summaryHtml(m)}</div>`).join('')}</div>
     <div class="acts" style="justify-content:space-between"><button class="btn pri" id="wsCopy">Copy text</button><button class="btn" id="wsShare">${I.share} Share</button></div>`);
   $('.modal',ov).classList.add('sheet');
   $('#wsCopy',ov).onclick=()=>copyText(text);
@@ -2338,7 +2499,7 @@ $('#filtSel').addEventListener('change',e=>{ S.filt=e.target.value; saveView(); 
 
 /* ───────── boot ───────── */
 function startApp(){
-  S.ranges=lsGet('ranges')||[]; S.phrases=lsGet('phrases')||{}; S.layout=lsGet('layout')||{order:[],hidden:[]};
+  S.ranges=lsGet('ranges')||[]; S.statuses=lsGet('statuses')||DEFAULT_STATUSES.map(x=>({...x})); S.wards=lsGet('wards')||[]; S.phrases=lsGet('phrases')||{}; S.layout=lsGet('layout')||{order:[],hidden:[]};
   const cached=lsGet('pts');
   if(cached){ S.patients=cached; renderList(); restoreView(); }
   api('getInitialData').then(r=>{
@@ -2347,6 +2508,7 @@ function startApp(){
     const changed = open && JSON.stringify(open.data)!==JSON.stringify((r.patients.find(p=>p.id===S.pid)||{}).data);
     S.patients=r.patients; lsSet('pts',r.patients); renderList();
     if(r.prefs&&r.prefs.ranges){ try{ S.ranges=JSON.parse(r.prefs.ranges)||[]; lsSet('ranges',S.ranges); }catch(_){} }
+    ['statuses','wards'].forEach(k=>{ if(r.prefs&&r.prefs[k]){ try{ S[k]=JSON.parse(r.prefs[k])||[]; lsSet(k,S[k]); }catch(_){} } });
     if(r.prefs&&r.prefs.layout){ try{ S.layout=JSON.parse(r.prefs.layout)||S.layout; lsSet('layout',S.layout); if(S.pid && !S.touched) rerender(); }catch(_){} }
     if(r.prefs&&r.prefs.phrases){ try{ S.phrases=JSON.parse(r.prefs.phrases)||{}; lsSet('phrases',S.phrases); }catch(_){} }
     if(!cached) restoreView(); else if(changed && !S.touched) rerender();
@@ -2354,7 +2516,7 @@ function startApp(){
   }).catch(e=>{ if(!cached) $('#list').innerHTML=`<div class="empty">Couldn't load data.<br>${esc(errMsg(e))}</div>`; });
 }
 S.date=todayStr();
-$('#bkBtn').innerHTML=I.save; $('#addBtn').innerHTML=I.plus; $('#plansBtn').innerHTML=I.checks; $('#wardBtn').innerHTML=I.clip; $('#rangesBtn').innerHTML=I.flask; $('#searchIc').innerHTML=I.search;
+$('#bkBtn').innerHTML=I.save; $('#addBtn').innerHTML=I.plus; $('#plansBtn').innerHTML=I.checks; $('#wardBtn').innerHTML=I.clip; $('#setBtn').innerHTML=I.gear; $('#searchIc').innerHTML=I.search;
 startApp();
 </script>
 </body>
