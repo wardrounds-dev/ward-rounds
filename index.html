@@ -402,21 +402,11 @@ details.sub-t>.in{padding-bottom:8px}
 @keyframes sp{to{transform:rotate(360deg)}}
 .loading{display:grid;place-items:center;padding:30vh 0;color:var(--mute)}
 
-/* round progress, filters, seen */
 .ddbar{display:flex;gap:8px;margin-top:10px}
 .dd{position:relative;display:inline-flex;align-items:center;gap:5px;padding:6px 11px;border-radius:999px;background:var(--soft);font-size:13px;color:var(--mute)}
 .dd b{color:var(--ink);font-weight:600} .dd i{font-style:normal;font-size:10px;color:var(--faint)}
 .dd.on{background:var(--acc-soft)} .dd.on b{color:var(--acc)}
 .dd select{position:absolute;inset:0;opacity:0;font-size:16px;width:100%}
-.roundbar{display:flex;align-items:center;gap:10px;margin-top:10px;font-size:13px;color:var(--mute)}
-.roundbar .rb-track{flex:1;height:6px;border-radius:99px;background:var(--soft);overflow:hidden}
-.roundbar .rb-fill{height:100%;background:#16a34a;border-radius:99px;transition:width .3s}
-.roundbar b{color:var(--ink)}
-.roundbar.done b{color:#15803d}
-.seen-ic{width:16px;height:16px;border-radius:50%;background:#4ade80;color:#fff;display:grid;place-items:center;flex:none;opacity:.7}
-.seen-ic svg{width:10px;height:10px}
-.pt-seen{position:absolute;top:0;left:0;bottom:0;width:120px;background:#16a34a;color:#fff;font-weight:600;font-size:14px;display:flex;align-items:center;padding-left:18px;gap:6px}
-.pt-seen.un{background:#6b7280}
 /* lab paste */
 .lp-prev{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 4px;min-height:22px}
 .lp-prev span{font-size:13px;padding:3px 8px;border-radius:8px;background:#e8f6ee;color:#166534}
@@ -458,9 +448,8 @@ body.offline .offline-pill{display:inline-block}
       <div class="tabs"><button class="on" data-act="tab" data-v="0" id="tabA">Active</button><button data-act="tab" data-v="1" id="tabD">Discharged</button></div>
       <div class="ddbar">
         <label class="dd"><span>Sort</span><b id="sortLbl">Room</b><i>▾</i><select id="sortSel"><option value="room">Room</option><option value="colour">Colour</option><option value="status">Status</option></select></label>
-        <label class="dd" id="filtDD"><span>Filter</span><b id="filtLbl">All</b><i>▾</i><select id="filtSel"><option value="">All</option><option value="For OT">For OT</option><option value="Post op">Post op</option><option value="OC">OC</option><option value="unseen">Not seen</option></select></label>
+        <label class="dd" id="filtDD"><span>Filter</span><b id="filtLbl">All</b><i>▾</i><select id="filtSel"><option value="">All</option><option value="For OT">For OT</option><option value="Post op">Post op</option><option value="OC">OC</option></select></label>
       </div>
-      <div class="roundbar" id="roundbar"></div>
     </div>
     <div id="list"><div class="loading"><div class="spin"></div></div></div>
   </aside>
@@ -619,7 +608,7 @@ async function doBackup(){
   const last=lsGet('lastBackup'), days=last?diffDays(todayStr(),last):null;
   const ov=modal(`<h2>Backup & restore</h2>
     <div class="bk-st ${unsavedChanges()?'warn':''}">Saved on this phone only · Last backup: ${last?(days===0?'today':days===1?'yesterday':days+' days ago'):'never'}${last?(unsavedChanges()?' · changes since then':' · nothing changed since'):''}</div>
-    <p style="color:var(--mute);margin:0 0 10px">Saves all your patients into one file. Keep it somewhere safe (Files or iCloud Drive). Save it in the same folder each time and tap <b>Replace</b>, so you only ever have one backup file. If this phone's data is ever lost, use <b>Restore</b> with that file.</p>
+    <p style="color:var(--mute);margin:0 0 10px">Saves all your patients into one file. Keep it somewhere safe (Files or iCloud Drive). To keep just one file that's replaced each time, choose your <b>Save Ward Backup</b> shortcut in the share sheet. If this phone's data is ever lost, use <b>Restore</b> with that file.</p>
     <label class="inline" style="font-size:15px"><input type="checkbox" id="bkImg" style="width:20px;height:20px;accent-color:var(--acc)"> Include photos (bigger file)</label>
     <div class="acts" style="justify-content:space-between"><button class="btn" id="bkRestore">Restore…</button><span><button class="btn" data-x>Cancel</button> <button class="btn pri" id="bkGo">Save backup</button></span></div>`);
   $('#bkRestore',ov).onclick=()=>{ ov.remove(); doRestore(); };
@@ -792,7 +781,7 @@ function saveView(){
 }
 function restoreView(){
   const v=lsGet('view'); if(!v) return;
-  S.tab=v.tab||0; S.sort=['room','colour','status'].includes(v.sort)?v.sort:'room'; S.filt=v.filt||''; S.sxOpen=!!v.sxOpen; S.bgOpen=!!v.bgOpen; S.bg1=v.bg1; S.bg2=v.bg2; S.trend=new Set(v.trend||[]); renderList();
+  S.tab=v.tab||0; S.sort=['room','colour','status'].includes(v.sort)?v.sort:'room'; S.filt=v.filt==='unseen'?'':(v.filt||''); S.sxOpen=!!v.sxOpen; S.bgOpen=!!v.bgOpen; S.bg1=v.bg1; S.bg2=v.bg2; S.trend=new Set(v.trend||[]); renderList();
   if(v.pid && S.patients.some(p=>p.id===v.pid)) openPatient(v.pid,{date:v.wasToday?todayStr():v.date,y:v.y});
 }
 window.addEventListener('beforeunload',e=>{ if(Object.keys(S.pending).length||S.inflight){ flushAll(); e.preventDefault(); e.returnValue=''; } });
@@ -822,22 +811,6 @@ function statusMenu(id){
     P.data.status=b.dataset.st; ov.remove(); closeRow(true); renderList(); lsSet('pts',S.patients);
     if(S.pid===id) dirty('p'); else api('savePatient',id,P.data).catch(err=>toast(errMsg(err))); });
 }
-/* "seen today": swiping right marks it; editing today's entry counts too (swipe again to undo) */
-function isSeen(p){ const t=todayStr(), s=p.data.seen; return s===t || (p.lastDate===t && s!=='x'+t); }
-function toggleSeen(id){
-  const P=S.patients.find(p=>p.id===id); if(!P) return;
-  P.data.seen = isSeen(P) ? 'x'+todayStr() : todayStr();
-  renderList(); lsSet('pts',S.patients);
-  if(S.pid===id) dirty('p'); else api('savePatient',id,P.data).catch(err=>toast(errMsg(err)));
-}
-function renderRound(all){
-  const el=$('#roundbar'); if(!el) return;
-  if(S.tab || !all.length){ el.innerHTML=''; el.style.display='none'; return; }
-  const rd=all.filter(p=>p.data.status!=='For OT');   // For OT patients aren't seen on the round
-  const n=rd.length, k=rd.filter(isSeen).length; el.style.display=n?'':'none'; if(!n){ el.innerHTML=''; return; }
-  el.classList.toggle('done',k===n);
-  el.innerHTML=`<span>Today's round</span><div class="rb-track"><div class="rb-fill" style="width:${Math.round(k/n*100)}%"></div></div><span><b>${k}</b> of ${n} seen</span>`;
-}
 const COL_ORDER=['red','orange','yellow','green','blue','purple','pink','grey'];
 function listSort(){
   const single=p=>/^\D*\d\D*$/.test(String(p.data.room||'').trim());   // e.g. "6" or "R6"
@@ -855,16 +828,16 @@ function renderList(){
   const all=S.patients.filter(p=>S.tab? !p.active : p.active);
   const f=S.tab?'':(S.filt||'');
   const pts=all.filter(p=>!q || [p.data.room,roomLbl(p.data.room),p.data.name,p.data.diagnosis].join(' ').toLowerCase().includes(q))
-    .filter(p=>!f || (f==='unseen' ? !isSeen(p) && p.data.status!=='For OT' : p.data.status===f))
+    .filter(p=>!f || p.data.status===f)
     .sort(listSort());
   S.listIds=pts.map(p=>p.id);
   $('#filtSel').value=f; $('#filtLbl').textContent=$('#filtSel').selectedOptions[0].text; $('#filtDD').classList.toggle('on',!!f);
-  $('#filtDD').style.display=S.tab?'none':''; renderRound(all);
+  $('#filtDD').style.display=S.tab?'none':'';
   $('#sortSel').value=S.sort; $('#sortLbl').textContent=$('#sortSel').selectedOptions[0].text;
   $('#tabA').classList.toggle('on',!S.tab); $('#tabD').classList.toggle('on',!!S.tab);
   $('#tabA').textContent='Active ('+S.patients.filter(p=>p.active).length+')';
   $('#list').innerHTML = pts.length ? pts.map(p=>`
-    <div class="pt-wrap"><div class="pt-seen ${isSeen(p)?'un':''}">${isSeen(p)?'Not seen':I.ok+' Seen'}</div><div class="pt-acts">
+    <div class="pt-wrap"><div class="pt-acts">
       <button class="a-st" data-act="ptStatus" data-id="${p.id}">Status</button>
       <button class="a-col" data-act="ptColor" data-id="${p.id}">Colour</button>
       ${p.active?`<button class="a-arch" data-act="ptArch" data-id="${p.id}">Discharge</button>`:`<button class="a-arch" data-act="ptReadmit" data-id="${p.id}">Re-admit</button>`}
@@ -875,9 +848,9 @@ function renderList(){
         <div class="pt-dx">${esc(p.data.name||p.data.diagnosis||'New patient')}${p.data.age?`<span style="color:var(--mute);font-weight:500"> · ${esc(p.data.age)}</span>`:''}</div>
         <div class="pt-meta">${p.data.name&&p.data.diagnosis?esc(p.data.diagnosis):'&nbsp;'}</div>
       </div>
-      <div class="pt-side">${!S.tab&&isSeen(p)?`<span class="seen-ic" title="Seen today">${I.ok}</span>`:''}${STATUS[p.data.status]?`<span class="st-tag ${STATUS[p.data.status]}">${esc(p.data.status)}</span>`:''}${p.openPlan?`<span class="cnt" title="Open plan items">${p.openPlan}</span>`:''}</div>
-    </button></div>`).join('') + '<div class="swipe-hint">Swipe right to mark seen · left for status, colour, discharge or delete</div>'
-    : `<div class="empty">${S.tab?'No discharged patients.':(q?'No match.':f?'No patients here.'+(f==='unseen'?' Everyone is seen ✓':''):'No patients yet.<br>Tap + to add your first patient.')}</div>`;
+      <div class="pt-side">${STATUS[p.data.status]?`<span class="st-tag ${STATUS[p.data.status]}">${esc(p.data.status)}</span>`:''}${p.openPlan?`<span class="cnt" title="Open plan items">${p.openPlan}</span>`:''}</div>
+    </button></div>`).join('') + '<div class="swipe-hint">Swipe a patient left for status, colour, discharge or delete</div>'
+    : `<div class="empty">${S.tab?'No discharged patients.':(q?'No match.':f?'No patients here.':'No patients yet.<br>Tap + to add your first patient.')}</div>`;
 }
 
 /* ───────── open patient / date ───────── */
@@ -1408,7 +1381,7 @@ function trendTable(days,rows){
 }
 /* rich text: stored as a small, cleaned subset of HTML (b, i, u, lists, line breaks) */
 const RT_OK={B:'b',STRONG:'b',I:'i',EM:'i',U:'u',UL:'ul',OL:'ol',LI:'li',BR:'br',DIV:'div',P:'div'};
-const isRich=v=>/<(b|i|u|ul|ol|li|div|br)\b/i.test(String(v||''));
+const isRich=v=>/<(b|i|u|ul|ol|li|div|br)\b|&(gt|lt|amp|nbsp|quot|#\d+);/i.test(String(v||''));   // saved text with > < & is stored as &gt; etc.
 function rtClean(html){
   const t=document.createElement('template'); t.innerHTML=html||'';
   const walk=n=>[...n.childNodes].map(c=>{
@@ -1766,14 +1739,14 @@ listEl.addEventListener('touchmove',e=>{
   if(!LS.horiz) return;
   const w=r.parentElement.querySelector('.pt-acts').offsetWidth;
   LS.dx=dx; r.classList.add('dragging');
-  r.style.transform=`translateX(${Math.max(-w-30,Math.min(LS.base<0?0:110,LS.base+dx))}px)`;
+  r.style.transform=`translateX(${Math.max(-w-30,Math.min(0,LS.base+dx))}px)`;
 },{passive:true});
 listEl.addEventListener('touchend',()=>{
   const r=LS.row; LS.row=null; if(!r || !LS.horiz) return;
   r.classList.remove('dragging'); LS.justSwiped=true; setTimeout(()=>{ LS.justSwiped=false; },350);
   const w=r.parentElement.querySelector('.pt-acts').offsetWidth, pos=LS.base+LS.dx;
   if(pos < -w*0.4){ r.style.transform=`translateX(${-w}px)`; LS.openRow=r; }
-  else { r.style.transform=''; if(LS.openRow===r) LS.openRow=null; if(pos>70 && !S.tab){ const id=r.dataset.open; setTimeout(()=>toggleSeen(id),180); } }
+  else { r.style.transform=''; if(LS.openRow===r) LS.openRow=null; }
 });
 
 /* ───────── lab panel: hold & drag to reorder ───────── */
@@ -2138,7 +2111,7 @@ async function wardSummary(){
       models.push(summaryModel(date,{hide:sumHidden()}));
     }
   } finally { Object.assign(S,keep); }
-  const f=S.filt&&!S.tab ? ({unseen:'not seen','For OT':'For OT','Post op':'Post op',OC:'OC'})[S.filt] : '';
+  const f=S.filt&&!S.tab ? S.filt : '';
   const head=`Ward round · ${fmtDate(t)}`;
   const text=['*'+head+'*'+(f?' ('+f+')':''),...models.map(m=>{ const pl=summaryPlain(m).split('\n'); pl[0]='*'+pl[0]+'*'; return '\n━━━━━━━━━━━━\n'+pl.join('\n'); })].join('\n');
   const ov=modal(`<div class="sum-top"><b>Ward summary</b><button class="btn" data-x>Close</button></div>
